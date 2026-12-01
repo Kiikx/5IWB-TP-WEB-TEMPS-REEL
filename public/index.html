@@ -2,9 +2,42 @@
 <html lang="fr">
 <head>
   <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Boutique</title>
+  <link rel="stylesheet" href="/style.css">
 </head>
 <body>
-  <h1>Boutique</h1>
+  <main>
+    <h1>Boutique</h1>
+    <p id="connection" class="connection">Connexion…</p>
+
+    <section class="card">
+      <h2>Produits</h2>
+      <table>
+        <thead><tr><th>Produit</th><th>Stock</th></tr></thead>
+        <tbody id="products"></tbody>
+      </table>
+    </section>
+
+    <section class="card">
+      <h2>Passer une commande</h2>
+      <form id="order-form">
+        <label>Client <select name="userId" id="users"></select></label>
+        <label>Produit <select name="productId" id="product-select"></select></label>
+        <label>Quantité <input name="quantity" type="number" min="1" value="1" required></label>
+        <button type="submit">Commander</button>
+      </form>
+      <p id="form-message"></p>
+    </section>
+
+    <section class="card">
+      <h2>Commandes</h2>
+      <table>
+        <thead><tr><th>N°</th><th>Client</th><th>Produit</th><th>Qté</th><th>Statut</th><th>Actions</th></tr></thead>
+        <tbody id="orders"></tbody>
+      </table>
+    </section>
+  </main>
+  <script src="/app.js"></script>
 </body>
 </html>
