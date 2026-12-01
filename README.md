@@ -45,3 +45,20 @@ Une commande avance une étape à la fois : `preparing` → `shipped` → `deliv
 - `400` : statut absent ou inconnu
 - `404` : la commande n'existe pas
 - `409` : changement interdit (étape sautée, retour en arrière, annulation trop tardive)
+
+## Temps réel (SSE)
+
+Le SSE est fait à la main, sans bibliothèque. Deux flux sont disponibles :
+
+- `GET /api/events` : tout ce qui se passe dans la boutique
+- `GET /api/orders/:id/events` : seulement les événements de cette commande (`404` si elle n'existe pas)
+
+Les événements envoyés :
+
+- `order-created` : une commande est créée
+- `order-status-changed` : une commande est expédiée ou livrée, y compris la livraison automatique
+- `order-cancelled` : une commande est annulée
+- `stock-changed` : le stock d'un produit change
+- `order-snapshot` : envoyé à l'ouverture du flux d'une commande, avec son état actuel
+
+Le tri est fait par le serveur : le flux d'une commande ne reçoit rien des autres commandes ni du stock. Quand on quitte la page, le serveur retire l'abonné de sa liste.
