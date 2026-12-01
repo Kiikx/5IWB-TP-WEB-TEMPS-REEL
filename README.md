@@ -1,6 +1,5 @@
 # Suivi de commandes en temps réel
 
-Une petite boutique en ligne où l'on peut suivre sa commande en direct grâce aux Server-Sent Events.
 
 Dépôt : https://github.com/Kiikx/5IWB-TP-WEB-TEMPS-REEL
 
