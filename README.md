@@ -64,3 +64,20 @@ Les événements envoyés :
 - `order-snapshot` : envoyé à l'ouverture du flux d'une commande, avec son état actuel
 
 Le tri est fait par le serveur : le flux d'une commande ne reçoit rien des autres commandes ni du stock. Quand on quitte la page, le serveur retire l'abonné de sa liste.
+
+## Avancement
+
+Exigences terminées :
+
+- F1 : 3 produits et 2 utilisateurs, tout est stocké avec JsonDB
+- F2 : création de commande avec contrôle des champs, du client, du produit et du stock
+- F3 : les statuts avancent un par un, sans retour en arrière
+- F4 : annulation possible seulement en préparation, avec remise en stock
+- F5 : livraison automatique 20 secondes après l'expédition
+- F6 : API REST documentée ci-dessus, avec un code d'erreur pour chaque refus
+- F7 : événements SSE nommés, séparés entre commandes et stock
+- F8 : un abonné qui quitte la page est retiré
+- F9 : page de suivi mise à jour en direct
+- F10 : la page de suivi ne reçoit que les événements de sa commande, triés par le serveur
+
+Bonus non faits : B1, B2, B3 et B4.
