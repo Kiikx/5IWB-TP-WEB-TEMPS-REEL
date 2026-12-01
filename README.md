@@ -11,6 +11,9 @@ docker compose up --build -d
 
 Puis ouvrir http://localhost:3000.
 
+- La page d'accueil montre le stock et les commandes en direct, et permet de commander, d'expédier ou d'annuler.
+- Le lien « Suivre » ouvre la page de suivi d'une commande (`/suivi.html?id=1` par exemple), qui se met à jour toute seule.
+
 Les données sont enregistrées avec JsonDB dans un volume Docker, elles sont donc conservées après un redémarrage. Au premier lancement, la boutique contient 2 utilisateurs et 3 produits.
 
 ## API
