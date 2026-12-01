@@ -10,6 +10,7 @@ import {
   setShipment,
 } from "../db";
 import { HttpError } from "../errors";
+import { publish } from "../events";
 import { withLock } from "../lock";
 import type { Order, Status } from "../types";
 
@@ -48,14 +49,17 @@ export function createOrder(input: OrderInput): Promise<Order> {
 
     product.stock -= input.quantity;
     await saveProduct(product);
+    publish({ name: "stock-changed", data: product });
 
-    return insertOrder({
+    const order = await insertOrder({
       userId: user.id,
       productId: product.id,
       quantity: input.quantity,
       status: "preparing",
       createdAt: new Date().toISOString(),
     });
+    publish({ name: "order-created", data: order });
+    return order;
   });
 }
 
@@ -78,6 +82,7 @@ export function updateOrderStatus(id: number, status: Status): Promise<Order> {
 async function advance(order: Order, status: Status): Promise<Order> {
   order.status = status;
   await saveOrder(order);
+  publish({ name: "order-status-changed", data: order });
 
   if (status === "shipped") {
     await setShipment(order.id, new Date().toISOString());
@@ -95,11 +100,13 @@ async function cancel(order: Order): Promise<Order> {
   }
   order.status = "cancelled";
   await saveOrder(order);
+  publish({ name: "order-cancelled", data: order });
 
   const product = await getProduct(order.productId);
   if (product) {
     product.stock += order.quantity;
     await saveProduct(product);
+    publish({ name: "stock-changed", data: product });
   }
   return order;
 }

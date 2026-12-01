@@ -3,6 +3,7 @@ import express, { type NextFunction, type Request, type Response } from "express
 import { initDb } from "./db";
 import { HttpError } from "./errors";
 import { catalogRouter } from "./routes/catalog";
+import { eventsRouter } from "./routes/events";
 import { ordersRouter } from "./routes/orders";
 import { resumeDeliveries } from "./services/orders";
 
@@ -14,6 +15,7 @@ app.use(express.json());
 app.use(express.static(path.join(__dirname, "..", "public")));
 
 app.use("/api", catalogRouter);
+app.use("/api", eventsRouter);
 app.use("/api", ordersRouter);
 
 app.use("/api", (_req, _res, next) => {
