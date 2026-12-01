@@ -1,0 +1,16 @@
+body { max-width: 900px; margin: 0 auto; padding: 16px; font-family: sans-serif; }
+.card { border: 1px solid #ddd; border-radius: 6px; padding: 12px; margin-bottom: 16px; overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; }
+th, td { text-align: left; padding: 4px; border-bottom: 1px solid #eee; }
+.status { padding: 2px 8px; border-radius: 8px; color: #fff; background: gray; }
+.status.preparing { background: orange; }
+.status.shipped { background: royalblue; }
+.status.delivered { background: green; }
+.status.cancelled { background: crimson; }
+.steps { display: flex; gap: 8px; padding: 0; list-style: none; }
+.steps li { flex: 1; padding: 8px; text-align: center; border: 1px solid #ddd; color: gray; }
+.steps li.done { color: green; }
+.steps li.current { background: green; color: #fff; }
+.steps.cancelled { opacity: 0.4; }
+.error, .connection.error { color: crimson; }
+.connection.open { color: green; }
